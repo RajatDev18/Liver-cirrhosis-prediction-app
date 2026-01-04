@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="{{ result.class if result else '' }}">
+    <div class="container">
+        <header>
+            <h1>Prediction Result</h1>
+        </header>
+
+        <div class="card">
+            {% if error %}
+            <div style="color:red; text-align:center;">
+                <h2>Error Occurred</h2>
+                <p>{{ error }}</p>
+            </div>
+            {% else %}
+            <div class="result-header">
+                <span class="stage-badge">PREDICTION</span>
+                <h2 class="prediction-title">{{ result.title }}</h2>
+                <p class="prediction-desc">{{ result.desc }}</p>
+            </div>
+
+            <div class="vitals-grid">
+                {% for key, value in form_data.items() %}
+                <div class="vital-item">
+                    <span class="vital-label">{{ key }}</span>
+                    <span class="vital-value">{{ value }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <a href="/" class="back-link">← Predict Another Patient</a>
+        </div>
+    </div>
+</body>
+
+</html>

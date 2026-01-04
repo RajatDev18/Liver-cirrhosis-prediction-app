@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Cirrhosis Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Liver Cirrhosis Prediction</h1>
+            <p class="subtitle">Enter patient vitals and clinical data below.</p>
+        </header>
+
+        <div class="card">
+            <form action="/predict" method="POST">
+
+                <h3
+                    style="margin-top:0; color:var(--text-secondary); border-bottom:1px solid var(--border-color); padding-bottom:10px; margin-bottom:20px;">
+                    Demographics & History</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="Age">Age (Years)</label>
+                        <input type="number" name="Age" id="Age" required placeholder="e.g. 50">
+                    </div>
+                    <div class="form-group">
+                        <label for="Sex">Sex</label>
+                        <select name="Sex" id="Sex">
+                            <option value="0">Female</option>
+                            <option value="1">Male</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="N_Days">Treatment Days</label>
+                        <input type="number" name="N_Days" id="N_Days" required placeholder="e.g. 1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="Status">Patient Status</label>
+                        <select name="Status" id="Status">
+                            <option value="C">Censored (Alive)</option>
+                            <option value="CL">Censored (Liver Transplant)</option>
+                            <option value="D">Death</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="Drug">Drug Treatment</label>
+                        <select name="Drug" id="Drug">
+                            <option value="Placebo">Placebo</option>
+                            <option value="D-penicillamine">D-penicillamine</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3
+                    style="color:var(--text-secondary); border-bottom:1px solid var(--border-color); padding-bottom:10px; margin-bottom:20px; margin-top:20px;">
+                    Clinical Signs</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="Ascites">Ascites (Fluid accumulation)</label>
+                        <select name="Ascites" id="Ascites">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="Hepatomegaly">Hepatomegaly (Enlarged Liver)</label>
+                        <select name="Hepatomegaly" id="Hepatomegaly">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="Spiders">Spiders (Spider Angioma)</label>
+                        <select name="Spiders" id="Spiders">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="Edema">Edema Status</label>
+                        <select name="Edema" id="Edema">
+                            <option value="N">No edema and no diuretic therapy</option>
+                            <option value="S">Edema present without diuretics / resolved by diuretics</option>
+                            <option value="Y">Edema despite diuretic therapy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3
+                    style="color:var(--text-secondary); border-bottom:1px solid var(--border-color); padding-bottom:10px; margin-bottom:20px; margin-top:20px;">
+                    Biometrics</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="Bilirubin">Bilirubin (mg/dl)</label>
+                        <input type="number" step="0.1" name="Bilirubin" id="Bilirubin" required placeholder="0.3 - 28">
+                    </div>
+                    <div class="form-group">
+                        <label for="Cholesterol">Cholesterol (mg/dl)</label>
+                        <input type="number" step="0.1" name="Cholesterol" id="Cholesterol" required
+                            placeholder="120 - 1775">
+                    </div>
+                    <div class="form-group">
+                        <label for="Albumin">Albumin (gm/dl)</label>
+                        <input type="number" step="0.01" name="Albumin" id="Albumin" required placeholder="1.96 - 4.64">
+                    </div>
+                    <div class="form-group">
+                        <label for="Copper">Urine Copper (ug/day)</label>
+                        <input type="number" step="0.1" name="Copper" id="Copper" required placeholder="4 - 588">
+                    </div>
+                    <div class="form-group">
+                        <label for="Alk_Phos">Alkaline Phosphatase (U/liter)</label>
+                        <input type="number" step="0.1" name="Alk_Phos" id="Alk_Phos" required
+                            placeholder="289 - 13862">
+                    </div>
+                    <div class="form-group">
+                        <label for="SGOT">SGOT (U/ml)</label>
+                        <input type="number" step="0.1" name="SGOT" id="SGOT" required placeholder="26 - 457">
+                    </div>
+                    <div class="form-group">
+                        <label for="Tryglicerides">Triglycerides (mg/dl)</label>
+                        <input type="number" step="0.1" name="Tryglicerides" id="Tryglicerides" required
+                            placeholder="33 - 598">
+                    </div>
+                    <div class="form-group">
+                        <label for="Platelets">Platelets (ml/1000)</label>
+                        <input type="number" step="1" name="Platelets" id="Platelets" required placeholder="62 - 721">
+                    </div>
+                    <div class="form-group">
+                        <label for="Prothrombin">Prothrombin Time (s)</label>
+                        <input type="number" step="0.1" name="Prothrombin" id="Prothrombin" required
+                            placeholder="9 - 18">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Predict Stage</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

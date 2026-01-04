@@ -1,0 +1,191 @@
+:root {
+    /* Color Palette */
+    --stage-1-color: #6E7F4E; /* Desaturated Olive Green */
+    --stage-2-color: #C9A44C; /* Muted Mustard Yellow */
+    --stage-3-color: #C46A2B; /* Burnt Orange */
+    --stage-4-color: #7A1F2B; /* Deep Maroon Red */
+
+    --bg-color: #F6F7F5;
+    --text-primary: #2E2E2E;
+    --text-secondary: #5A5A5A;
+    --border-color: #DADADA;
+    
+    --alert-bg: #F3E4E6;
+    --alert-text: #7A1F2B;
+    
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+p.subtitle {
+    color: var(--text-secondary);
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: #fff;
+    transition: border-color 0.2s;
+    box-sizing: border-box; 
+    /* Fix box model issue where padding adds to width */
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--stage-1-color); /* Default focus color */
+}
+
+button.submit-btn {
+    display: block;
+    width: 100%;
+    background-color: var(--text-primary);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: opacity 0.2s;
+}
+
+button.submit-btn:hover {
+    opacity: 0.9;
+}
+
+/* Result Page Styles */
+.result-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+.stage-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.prediction-title {
+    font-size: 2rem;
+    margin: 10px 0;
+}
+
+.prediction-desc {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--text-primary);
+}
+
+/* Dynamic Stage Colors */
+.stage-1 .stage-badge { background-color: var(--stage-1-color); }
+.stage-1 .prediction-title { color: var(--stage-1-color); }
+
+.stage-2 .stage-badge { background-color: var(--stage-2-color); }
+.stage-2 .prediction-title { color: var(--stage-2-color); }
+
+.stage-3 .stage-badge { background-color: var(--stage-3-color); }
+.stage-3 .prediction-title { color: var(--stage-3-color); }
+
+.stage-4 .stage-badge { background-color: var(--stage-4-color); }
+.stage-4 .prediction-title { color: var(--stage-4-color); }
+
+/* Vitals Display */
+.vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+    background: #FAFAFA;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.vital-item {
+    font-size: 0.9rem;
+}
+
+.vital-label {
+    color: var(--text-secondary);
+    display: block;
+    font-size: 0.75rem;
+}
+
+.vital-value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
